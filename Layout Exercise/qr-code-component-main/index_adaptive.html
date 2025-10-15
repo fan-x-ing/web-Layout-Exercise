@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 视口设置：确保移动端按设备宽度渲染，开启缩放基线，自适应基础 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | QR code component (Adaptive)</title>
+
+  <style>
+    /* ========== 全局与重置（统一盒模型/基础排版）========== */
+    /* 使用边框盒模型，避免内边距和边框影响实际尺寸计算 */
+    *, *::before, *::after { box-sizing: border-box; }
+    
+    /* 去除默认外边距，设定全局行高，提高可读性 */
+    html, body { margin: 0; padding: 0; }
+    body {
+      /* 使用系统字体栈，兼顾不同平台渲染效果 */
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.5; /* 提升多设备阅读体验 */
+      color: hsl(218, 44%, 22%); /* 主文本颜色，与设计保持一致 */
+      background: hsl(212, 45%, 89%); /* 页面背景色，与原设计一致 */
+      /* 控制基础字号：最小 15px，随视口轻微增大，最大约 16.5px */
+      font-size: clamp(15px, 14px + 0.25vw, 16.5px); /* 自适应基础字体大小 */
+      -webkit-font-smoothing: antialiased; /* 优化字体渲染 */
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 图片默认自适应容器宽度，保持比例；块级显示避免底部空隙 */
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* ========== 页面布局容器 ========== */
+    .container {
+      /* 最小高度使用 100svh，移动端地址栏变化更稳定 */
+      min-height: 100svh; /* 使卡片垂直居中 */
+      display: grid; /* 用 grid 简洁居中 */
+      place-items: center; /* 水平/垂直居中 */
+      padding: clamp(12px, 3vw, 24px); /* 边距在小屏适当留白，大屏不过度 */
+    }
+
+    /* ========== 卡片主体 ========== */
+    .main {
+      background: hsl(0, 0%, 100%); /* 卡片白色背景 */
+      border-radius: 16px; /* 圆角更现代且视觉友好 */
+      width: clamp(280px, 90vw, 360px); /* 宽度随屏幕变化，限制最小/最大 */
+      padding: clamp(14px, 2vw, 20px); /* 内边距自适应大小 */
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08), 0 6px 6px rgba(0, 0, 0, 0.04); /* 轻阴影增强层次 */
+      display: flex; /* 纵向排列内部元素 */
+      flex-direction: column;
+      gap: clamp(14px, 2.5vw, 18px); /* 元素间距自适应 */
+      text-align: center; /* 居中对齐文本，更贴合设计稿 */
+    }
+
+    /* ========== 二维码图片 ========== */
+    .qr-code img {
+      border-radius: 12px; /* 图片圆角，与卡片协调 */
+      /* 保持图片按宽度填满卡片，不强制设置高度，避免变形 */
+    }
+
+    /* ========== 文案区 ========== */
+    .desc {
+      display: grid; /* 使用 grid 方便控制上下间距 */
+      gap: clamp(8px, 2vw, 12px); /* 段落间距自适应 */
+      padding: 0 clamp(6px, 3vw, 24px) clamp(4px, 2vw, 12px); /* 两侧和底部留白，防止窄屏贴边 */
+    }
+
+    /* 第一段作为标题强调：加粗、稍大字号，紧凑行高 */
+    .desc p:first-of-type {
+      color: hsl(218, 44%, 22%);
+      font-weight: 700;
+      /* 字号在不同屏幕上平滑变化 */
+      font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.35rem);
+      line-height: 1.25; /* 标题更紧凑 */
+      margin: 0; /* 重置外边距，交给 gap 管理 */
+    }
+
+    /* 第二段作为说明：较淡颜色，略小字号，常规行高 */
+    .desc p:last-of-type {
+      color: hsl(216, 15%, 48%);
+      font-weight: 400;
+      font-size: clamp(0.9rem, 0.85rem + 0.3vw, 1rem);
+      margin: 0;
+    }
+
+    /* ========== 页脚归属信息 ========== */
+    .attribution {
+      margin-top: clamp(8px, 2vw, 16px); /* 与卡片拉开距离 */
+      font-size: clamp(10px, 9px + 0.3vw, 12px); /* 小号文字自适应 */
+      text-align: center;
+      color: hsl(216, 15%, 48%);
+    }
+    .attribution a { color: hsl(228, 45%, 44%); text-decoration: none; }
+    .attribution a:hover { text-decoration: underline; }
+
+    /* ========== 可选的宽屏微调（非必须）========== */
+    @media (min-width: 768px) {
+      /* 宽屏时卡片稍加放大，视觉更稳重 */
+      .main { width: clamp(320px, 38vw, 380px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="main" role="main">
+      <div class="qr-code">
+        <img src="images/image-qr-code.png" alt="QR code to Frontend Mentor" />
+      </div>
+      <div class="desc">
+        <p>Improve your front-end <br /> skills by building projects</p>
+        <p>Scan the QR code to visit Frontend Mentor and take your coding skills to the next level</p>
+      </div>
+    </main>
+
+    <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noreferrer noopener">Frontend Mentor</a>.
+      Coded by <a href="#">FanXing</a>.
+    </div>
+  </div>
+</body>
+</html>
